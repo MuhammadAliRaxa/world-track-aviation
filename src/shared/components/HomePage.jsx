@@ -97,7 +97,7 @@ function HomePageInner({
       }, 50);
     } else {
       setSearchFilter(null);
-      window.history.replaceState(null, '', '#home');
+      window.history.replaceState(null, '', '/');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
