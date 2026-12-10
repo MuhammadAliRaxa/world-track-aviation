@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { unstable_cache } from 'next/cache';
 import { buildMetadata, fetchPageSeo, fetchGlobalSeo } from '@/lib/seo';
 import { JsonLdScript } from '@/lib/jsonld';
 import { umrahService } from '@/services/umrah.service';
@@ -6,7 +7,26 @@ import { hotelService } from '@/services/hotel.service';
 import { visaService } from '@/services/visa.service';
 import { HomePage } from '@/shared/components/HomePage';
 
-export const revalidate = 0;
+export const revalidate = 60;
+
+const getCachedHomeCatalog = unstable_cache(
+  async () => {
+    const [hotels, hotelLookups, visaLookups, groupUmrahLookups] = await Promise.allSettled([
+      hotelService.getHotels(),
+      hotelService.getHotelLookups(),
+      visaService.getVisaLookups(),
+      umrahService.getGroupUmrahLookups(),
+    ]);
+    return {
+      hotels: hotels.status === 'fulfilled' ? hotels.value : [],
+      hotelLookups: hotelLookups.status === 'fulfilled' ? hotelLookups.value : null,
+      visaLookups: visaLookups.status === 'fulfilled' ? visaLookups.value : null,
+      groupUmrahLookups: groupUmrahLookups.status === 'fulfilled' ? groupUmrahLookups.value : null,
+    };
+  },
+  ['home-initial-catalog'],
+  { revalidate: 120, tags: ['home-data'] },
+);
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
@@ -25,15 +45,13 @@ export async function generateMetadata(): Promise<Metadata> {
  * on the client side and appear in the browser's Network tab.
  */
 export default async function Page() {
-  const [hotels, hotelLookups, visaLookups, groupUmrahLookups, pageSeo, globalSeo] = await Promise.allSettled([
-    hotelService.getHotels(),
-    hotelService.getHotelLookups(),
-    visaService.getVisaLookups(),
-    umrahService.getGroupUmrahLookups(),
+  const [catalog, pageSeo, globalSeo] = await Promise.allSettled([
+    getCachedHomeCatalog(),
     fetchPageSeo('home'),
     fetchGlobalSeo(),
   ]);
 
+  const homeCatalog = catalog.status === 'fulfilled' ? catalog.value : null;
   const pSeo = pageSeo.status === 'fulfilled' ? pageSeo.value : null;
   const gSeo = globalSeo.status === 'fulfilled' ? globalSeo.value : null;
 
@@ -78,10 +96,10 @@ export default async function Page() {
       {schemasToRender.length > 0 && <JsonLdScript schema={schemasToRender as any} />}
       <HomePage
         h1={pSeo?.h1_heading || pSeo?.seo?.h1_heading}
-        initialHotels={hotels.status === 'fulfilled' ? hotels.value : []}
-        initialHotelLookups={hotelLookups.status === 'fulfilled' ? hotelLookups.value : null}
-        initialVisaLookups={visaLookups.status === 'fulfilled' ? visaLookups.value : null}
-        initialGroupUmrahLookups={groupUmrahLookups.status === 'fulfilled' ? groupUmrahLookups.value : null}
+        initialHotels={homeCatalog?.hotels ?? []}
+        initialHotelLookups={homeCatalog?.hotelLookups ?? null}
+        initialVisaLookups={homeCatalog?.visaLookups ?? null}
+        initialGroupUmrahLookups={homeCatalog?.groupUmrahLookups ?? null}
         initialUmrahPackages={[]}
         initialVisas={[]}
         initialTours={[]}
