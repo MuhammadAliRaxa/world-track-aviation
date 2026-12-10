@@ -1,28 +1,19 @@
 import type { Metadata } from 'next';
+import { buildMetadata } from '@/lib/seo';
 import { AppBar } from '@/shared/components/AppBar';
 import { Footer } from '@/shared/components/Footer';
 
-export const metadata: Metadata = {
-  title: 'Terms & Conditions | World Track Aviation',
-  description:
-    'Read the terms and conditions for booking flights, hotels, visas, Umrah packages, and other travel services through World Track Aviation.',
-  keywords: [
-    'Terms and Conditions',
-    'World Track Aviation terms',
-    'travel booking rules Pakistan',
-  ],
-  alternates: {
-    canonical: 'https://worldtracktravel.com/terms-and-conditions/',
-  },
-  openGraph: {
-    title: 'Terms & Conditions | World Track Aviation',
-    description:
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMetadata({
+    pageKey: 'terms-and-conditions',
+    canonicalPath: 'https://worldtracktravel.com/terms-and-conditions/',
+    fallbackTitle: 'Terms & Conditions | World Track Aviation',
+    fallbackDescription:
       'Read the terms and conditions for booking flights, hotels, visas, Umrah packages, and other travel services through World Track Aviation.',
-    url: 'https://worldtracktravel.com/terms-and-conditions/',
-    siteName: 'World Track Aviation',
-    type: 'website',
-  },
-};
+  });
+}
 
 export default function TermsAndConditionsPage() {
   return (

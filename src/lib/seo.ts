@@ -115,7 +115,7 @@ export const fetchGlobalSeo = unstable_cache(
 export const fetchPageSeo = unstable_cache(
   _fetchPageSeo,
   ['page-seo'],
-  { revalidate: 3600, tags: ['seo', 'page-seo'] },
+  { revalidate: 60, tags: ['seo', 'page-seo'] },
 );
 
 // ---------------------------------------------------------------------------

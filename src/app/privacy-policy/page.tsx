@@ -1,28 +1,19 @@
 import type { Metadata } from 'next';
+import { buildMetadata } from '@/lib/seo';
 import { AppBar } from '@/shared/components/AppBar';
 import { Footer } from '@/shared/components/Footer';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy | World Track Aviation',
-  description:
-    'Learn how World Track Aviation collects, uses, and protects your personal information when you book flights, hotels, visas, or Umrah packages with us.',
-  keywords: [
-    'Privacy Policy',
-    'World Track Aviation privacy',
-    'travel data protection Pakistan',
-  ],
-  alternates: {
-    canonical: 'https://worldtracktravel.com/privacy-policy/',
-  },
-  openGraph: {
-    title: 'Privacy Policy | World Track Aviation',
-    description:
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMetadata({
+    pageKey: 'privacy-policy',
+    canonicalPath: 'https://worldtracktravel.com/privacy-policy/',
+    fallbackTitle: 'Privacy Policy | World Track Aviation',
+    fallbackDescription:
       'Learn how World Track Aviation collects, uses, and protects your personal information when you book flights, hotels, visas, or Umrah packages with us.',
-    url: 'https://worldtracktravel.com/privacy-policy/',
-    siteName: 'World Track Aviation',
-    type: 'website',
-  },
-};
+  });
+}
 
 export default function PrivacyPolicyPage() {
   return (

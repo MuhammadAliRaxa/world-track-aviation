@@ -68,9 +68,19 @@ async function getNotFoundRoutes(): Promise<ApiSeo404Route[]> {
 
 function normalizePath(path: string): string {
   if (!path) return '/';
-  const cleaned = path.split('?')[0].split('#')[0].trim();
+  let cleaned = path.split('?')[0].split('#')[0].trim();
+  if (/^https?:\/\//i.test(cleaned)) {
+    try {
+      cleaned = new URL(cleaned).pathname;
+    } catch {
+      // Keep original string if URL parsing fails
+    }
+  }
+  if (!cleaned.startsWith('/')) {
+    cleaned = `/${cleaned}`;
+  }
   if (cleaned.length > 1 && cleaned.endsWith('/')) {
-    return cleaned.slice(0, -1);
+    cleaned = cleaned.slice(0, -1);
   }
   return cleaned || '/';
 }
