@@ -240,16 +240,13 @@ export async function buildMetadata(
     global?.default_og_description,
   );
 
-  // Avoid duplicate brand suffix if already included in title
-  const hasBrand = titleCandidate.toLowerCase().includes('world track');
-
   const gscCode = extractGoogleVerificationCode(
     global?.google_search_console_verification ||
     global?.google_search_console_tag
   );
 
   const metadata: Metadata = {
-    title: hasBrand ? { absolute: titleCandidate } : titleCandidate,
+    title: { absolute: titleCandidate },
     description: descriptionCandidate,
     alternates: {
       canonical: canonicalUrl,

@@ -42,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_CONFIG.baseUrl),
     title: {
       default: globalSeo?.default_site_seo_title || SITE_CONFIG.defaultTitle,
-      template: `%s | ${siteName}`,
+      template: '%s',
     },
     description: globalSeo?.default_site_seo_description || SITE_CONFIG.defaultDescription,
     verification: gscCode
