@@ -1,26 +1,22 @@
 'use client';
 
 import React from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { MapPin, ArrowRight } from 'lucide-react';
 
 const DEFAULT_HOTEL_IMAGE = 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80';
 
 export function HotelCard({ hotel }) {
-  const router = useRouter();
+  const target = hotel.slug || hotel?.seo?.url_slug || hotel.id;
 
-  const handleSelectHotel = () => {
+  // Remember the listing page number; the Link handles navigation
+  const rememberPage = () => {
     try {
-      if (typeof window !== 'undefined') {
-        const urlParams = new URLSearchParams(window.location.search);
-        const p = urlParams.get('page');
-        if (p) {
-          sessionStorage.setItem('hotels_page', p);
-        }
+      const p = new URLSearchParams(window.location.search).get('page');
+      if (p) {
+        sessionStorage.setItem('hotels_page', p);
       }
-    } catch {}
-    const target = hotel.slug || hotel?.seo?.url_slug || hotel.id;
-    router.push(`/our-hotels/${target}/`);
+    } catch { }
   };
 
   const firstImage = Array.isArray(hotel.images) && hotel.images[0];
@@ -95,10 +91,10 @@ export function HotelCard({ hotel }) {
   }
 
   return (
-    <div
+    <Link
+      href={`/our-hotels/${target}/`}
       className="hotel-card-item"
-      onClick={handleSelectHotel}
-      style={{ cursor: 'pointer' }}
+      onClick={rememberPage}
     >
       {/* Image Container */}
       <div className="hotel-card-media">
@@ -159,19 +155,12 @@ export function HotelCard({ hotel }) {
             )}
           </div>
 
-          <button
-            type="button"
-            className="hotel-book-btn"
-            onClick={(e) => {
-              e.stopPropagation();
-              handleSelectHotel();
-            }}
-          >
+          <span className="hotel-book-btn">
             <span>Book</span>
             <ArrowRight size={14} className="book-arrow-icon" strokeWidth={2.3} />
-          </button>
+          </span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

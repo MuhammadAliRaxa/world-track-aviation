@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Star, Clock, Hotel, Ticket, MapPin, IdCard, Check } from 'lucide-react';
 
 const DEFAULT_INCLUSIONS = [
@@ -65,15 +65,11 @@ function isAllowedDomain(url) {
 }
 
 export function HolidayCard({ tour, onSelectTour }) {
-  const router = useRouter();
-
-  const handleCardClick = () => {
-    const rawSlug = tour.slug || tour.seo?.url_slug || tour.id;
-    const cleanSlug = String(rawSlug)
-      .replace(/^\/?(tours|tour-packages)\//i, '')
-      .replace(/^\/+|\/+$/g, '');
-    router.push(`/tour-packages/${cleanSlug || tour.id}/`);
-  };
+  const rawSlug = tour.slug || tour.seo?.url_slug || tour.id;
+  const cleanSlug = String(rawSlug)
+    .replace(/^\/?(tours|tour-packages)\//i, '')
+    .replace(/^\/+|\/+$/g, '');
+  const href = `/tour-packages/${cleanSlug || tour.id}/`;
 
   const inclusions = tour.packageIncludes && tour.packageIncludes.length > 0
     ? tour.packageIncludes
@@ -98,11 +94,9 @@ export function HolidayCard({ tour, onSelectTour }) {
   const canOptimize = isAllowedDomain(imgSrc);
 
   return (
-    <div
+    <Link
+      href={href}
       className="holiday-tour-card"
-      onClick={handleCardClick}
-      role="button"
-      tabIndex={0}
     >
       {/* Media Image */}
       <div className="holiday-media-box">
@@ -176,16 +170,9 @@ export function HolidayCard({ tour, onSelectTour }) {
             </div>
           </div>
 
-          <button
-            type="button"
-            className="holiday-view-btn"
-            onClick={(e) => {
-              e.stopPropagation();
-              handleCardClick();
-            }}
-          >
+          <span className="holiday-view-btn">
             View Details
-          </button>
+          </span>
         </div>
 
         {/* Bottom Multi-color Gradient Accent Bar */}
@@ -194,7 +181,7 @@ export function HolidayCard({ tour, onSelectTour }) {
           style={tour.accentGradient ? { background: tour.accentGradient } : undefined}
         />
       </div>
-    </div>
+    </Link>
   );
 }
 

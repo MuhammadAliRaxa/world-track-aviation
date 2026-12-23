@@ -29,6 +29,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const visa = await visaService.getVisaById(id);
 
+  if (!visa) {
+    return {
+      title: 'Visa Not Found | World Track Aviation',
+      robots: { index: false, follow: false },
+    };
+  }
+
   return buildMetadata({
     itemSeo: visa?.seo ?? null,
     pageKey: 'visas',

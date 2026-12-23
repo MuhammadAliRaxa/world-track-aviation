@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { buildMetadata } from '@/lib/seo';
 import { umrahService } from '@/services';
 import { UmrahPackageDetailPage } from '@/features/umrah/components/UmrahPackageDetailPage';
@@ -61,6 +61,9 @@ export default async function Page({ params }: Props) {
   }
 
   const canonicalSlug = pkg.seo?.url_slug || (pkg as any).slug || id;
+  if (/^\d+$/.test(id) && canonicalSlug && !/^\d+$/.test(String(canonicalSlug))) {
+    permanentRedirect(`/umrah-packages/${canonicalSlug}/`);
+  }
 
   const adminSchema = (pkg as any)?.seo?.custom_schema_json || (pkg as any)?.custom_schema_json;
 

@@ -5,23 +5,33 @@ import { JsonLdScript } from '@/lib/jsonld';
 import { umrahService } from '@/services/umrah.service';
 import { hotelService } from '@/services/hotel.service';
 import { visaService } from '@/services/visa.service';
+import { tourService } from '@/services/tour.service';
+import { blogService } from '@/services/blog.service';
 import { HomePage } from '@/shared/components/HomePage';
 
 export const revalidate = 60;
 
 const getCachedHomeCatalog = unstable_cache(
   async () => {
-    const [hotels, hotelLookups, visaLookups, groupUmrahLookups] = await Promise.allSettled([
+    const [hotels, hotelLookups, visaLookups, groupUmrahLookups, umrahPackages, visas, tours, blogs] = await Promise.allSettled([
       hotelService.getHotels(),
       hotelService.getHotelLookups(),
       visaService.getVisaLookups(),
       umrahService.getGroupUmrahLookups(),
+      umrahService.getUmrahPackages(),
+      visaService.getVisas(),
+      tourService.getTours(),
+      blogService.getBlogs(),
     ]);
     return {
       hotels: hotels.status === 'fulfilled' ? hotels.value : [],
       hotelLookups: hotelLookups.status === 'fulfilled' ? hotelLookups.value : null,
       visaLookups: visaLookups.status === 'fulfilled' ? visaLookups.value : null,
       groupUmrahLookups: groupUmrahLookups.status === 'fulfilled' ? groupUmrahLookups.value : null,
+      umrahPackages: umrahPackages.status === 'fulfilled' ? umrahPackages.value : [],
+      visas: visas.status === 'fulfilled' ? visas.value : [],
+      tours: tours.status === 'fulfilled' ? tours.value : [],
+      blogs: blogs.status === 'fulfilled' ? blogs.value : [],
     };
   },
   ['home-initial-catalog'],
@@ -100,10 +110,10 @@ export default async function Page() {
         initialHotelLookups={homeCatalog?.hotelLookups ?? null}
         initialVisaLookups={homeCatalog?.visaLookups ?? null}
         initialGroupUmrahLookups={homeCatalog?.groupUmrahLookups ?? null}
-        initialUmrahPackages={[]}
-        initialVisas={[]}
-        initialTours={[]}
-        initialBlogs={[]}
+        initialUmrahPackages={homeCatalog?.umrahPackages ?? []}
+        initialVisas={homeCatalog?.visas ?? []}
+        initialTours={homeCatalog?.tours ?? []}
+        initialBlogs={homeCatalog?.blogs ?? []}
         initialTeam={null}
         initialReviews={[]}
       />

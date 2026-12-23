@@ -1,14 +1,13 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { BookOpen, ArrowRight } from 'lucide-react';
 import { BlogCard } from './BlogCard';
 import { InsightArticleModal } from './InsightArticleModal';
 import { blogService } from '../../../services/blog.service';
 
 export function InsightsSection({ initialBlogs = [] }) {
-  const router = useRouter();
   const [selectedArticle, setSelectedArticle] = useState(null);
 
   const hasInitial = Array.isArray(initialBlogs) && initialBlogs.length > 0;
@@ -53,14 +52,10 @@ export function InsightsSection({ initialBlogs = [] }) {
           </div>
 
           <div className="section-header-right">
-            <button
-              type="button"
-              className="insights-view-all-btn"
-              onClick={() => router.push('/our-blogs')}
-            >
+            <Link href="/our-blogs/" className="insights-view-all-btn">
               <span>View All Articles</span>
               <ArrowRight size={14} />
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -84,7 +79,7 @@ export function InsightsSection({ initialBlogs = [] }) {
               <BlogCard
                 key={article.id}
                 article={article}
-                onClick={() => router.push(`/our-blogs/${article.slug || article.id}/`)}
+                href={`/our-blogs/${article.slug || article.id}/`}
               />
             ))
           ) : null}

@@ -78,14 +78,24 @@ export function toSafeSlug(raw: unknown): string | null {
   return s;
 }
 
-export function parseItemDate(item: unknown): string {
-  const anyItem = item as { updated_at?: string; created_at?: string; date?: string };
-  const raw = anyItem?.updated_at || anyItem?.created_at || anyItem?.date;
+export function parseItemDate(item: unknown): string | undefined {
+  const anyItem = item as {
+    updated_at?: string;
+    created_at?: string;
+    date?: string;
+    seo?: { updated_at?: string; created_at?: string };
+  };
+  const raw =
+    anyItem?.updated_at ||
+    anyItem?.seo?.updated_at ||
+    anyItem?.created_at ||
+    anyItem?.seo?.created_at ||
+    anyItem?.date;
   if (raw) {
     const parsed = new Date(raw);
     if (!isNaN(parsed.getTime())) return parsed.toISOString();
   }
-  return new Date().toISOString();
+  return undefined;
 }
 
 export function isIndexable(item: unknown): boolean {
@@ -179,24 +189,23 @@ ${xmlItems}
 
 export async function getPageSitemapUrls(baseUrl?: string): Promise<SitemapUrl[]> {
   const base = baseUrl || resolveBaseUrl();
-  const now = new Date().toISOString();
 
   return [
-    { loc: `${base}/`, lastmod: now, changefreq: 'daily', priority: 1.0 },
-    { loc: `${base}/group-tickets/`, lastmod: now, changefreq: 'daily', priority: 0.9 },
-    { loc: `${base}/our-hotels/`, lastmod: now, changefreq: 'daily', priority: 0.9 },
-    { loc: `${base}/hotels-map/`, lastmod: now, changefreq: 'weekly', priority: 0.8 },
-    { loc: `${base}/visas/`, lastmod: now, changefreq: 'daily', priority: 0.9 },
-    { loc: `${base}/umrah-packages/`, lastmod: now, changefreq: 'weekly', priority: 0.8 },
-    { loc: `${base}/tour-packages/`, lastmod: now, changefreq: 'weekly', priority: 0.8 },
-    { loc: `${base}/customize-umrah-package/`, lastmod: now, changefreq: 'weekly', priority: 0.8 },
-    { loc: `${base}/umrah-group-packages/`, lastmod: now, changefreq: 'weekly', priority: 0.8 },
-    { loc: `${base}/private-transport/`, lastmod: now, changefreq: 'weekly', priority: 0.7 },
-    { loc: `${base}/about-us/`, lastmod: now, changefreq: 'monthly', priority: 0.6 },
-    { loc: `${base}/contact-us/`, lastmod: now, changefreq: 'monthly', priority: 0.6 },
-    { loc: `${base}/our-blogs/`, lastmod: now, changefreq: 'weekly', priority: 0.7 },
-    { loc: `${base}/privacy-policy/`, lastmod: now, changefreq: 'monthly', priority: 0.3 },
-    { loc: `${base}/terms-and-conditions/`, lastmod: now, changefreq: 'monthly', priority: 0.3 },
+    { loc: `${base}/`, changefreq: 'daily', priority: 1.0 },
+    { loc: `${base}/group-tickets/`, changefreq: 'daily', priority: 0.9 },
+    { loc: `${base}/our-hotels/`, changefreq: 'daily', priority: 0.9 },
+    { loc: `${base}/hotels-map/`, changefreq: 'weekly', priority: 0.8 },
+    { loc: `${base}/visas/`, changefreq: 'daily', priority: 0.9 },
+    { loc: `${base}/umrah-packages/`, changefreq: 'weekly', priority: 0.8 },
+    { loc: `${base}/tour-packages/`, changefreq: 'weekly', priority: 0.8 },
+    { loc: `${base}/customize-umrah-package/`, changefreq: 'weekly', priority: 0.8 },
+    { loc: `${base}/umrah-group-packages/`, changefreq: 'weekly', priority: 0.8 },
+    { loc: `${base}/private-transport/`, changefreq: 'weekly', priority: 0.7 },
+    { loc: `${base}/about-us/`, changefreq: 'monthly', priority: 0.6 },
+    { loc: `${base}/contact-us/`, changefreq: 'monthly', priority: 0.6 },
+    { loc: `${base}/our-blogs/`, changefreq: 'weekly', priority: 0.7 },
+    { loc: `${base}/privacy-policy/`, changefreq: 'monthly', priority: 0.3 },
+    { loc: `${base}/terms-and-conditions/`, changefreq: 'monthly', priority: 0.3 },
   ];
 }
 
@@ -307,13 +316,12 @@ export async function getVisaSitemapUrls(baseUrl?: string): Promise<SitemapUrl[]
 
 export async function getSitemapIndexItems(baseUrl?: string): Promise<SitemapIndexItem[]> {
   const base = baseUrl || resolveBaseUrl();
-  const now = new Date().toISOString();
 
   return [
-    { loc: `${base}/page-sitemap.xml`, lastmod: now },
-    { loc: `${base}/post-sitemap.xml`, lastmod: now },
-    { loc: `${base}/listing-sitemap.xml`, lastmod: now },
-    { loc: `${base}/travel_packages-sitemap.xml`, lastmod: now },
-    { loc: `${base}/visa-sitemap.xml`, lastmod: now },
+    { loc: `${base}/page-sitemap.xml` },
+    { loc: `${base}/post-sitemap.xml` },
+    { loc: `${base}/listing-sitemap.xml` },
+    { loc: `${base}/travel_packages-sitemap.xml` },
+    { loc: `${base}/visa-sitemap.xml` },
   ];
 }

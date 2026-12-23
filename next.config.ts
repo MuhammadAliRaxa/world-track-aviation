@@ -59,6 +59,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.worldtracktravel.com' }],
+        destination: 'https://worldtracktravel.com/:path*',
+        permanent: true,
+      },
+      {
         source: '/hotels',
         destination: '/our-hotels/',
         permanent: true,

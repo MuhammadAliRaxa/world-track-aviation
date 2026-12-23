@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import {
   ChevronLeft,
@@ -632,14 +633,24 @@ export function UmrahPackageDetailPage({ initialPackage = null }) {
                   Our travel consultants are active 24/7 on WhatsApp to provide instant personalized support.
                 </p>
                 <div className="upd-contact-actions">
-                  <button type="button" className="upd-wa-btn" onClick={handleWhatsApp}>
+                  <a
+                    href={COMPANY_CONFIG.getWhatsAppUrl(`Hi, I am interested in the Umrah Package: ${pkg.title} (${pkg.duration}). Please share more details.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="upd-wa-btn"
+                    style={{ textDecoration: 'none' }}
+                  >
                     <MessageCircle size={14} />
                     <span>Chat on WhatsApp</span>
-                  </button>
-                  <button type="button" className="upd-call-btn" onClick={handleCall}>
+                  </a>
+                  <a
+                    href={`tel:${COMPANY_CONFIG.phone.replace(/\s+/g, '')}`}
+                    className="upd-call-btn"
+                    style={{ textDecoration: 'none' }}
+                  >
                     <Phone size={13} />
                     <span>Call {COMPANY_CONFIG.phone}</span>
-                  </button>
+                  </a>
                 </div>
               </div>
             </aside>
@@ -649,14 +660,14 @@ export function UmrahPackageDetailPage({ initialPackage = null }) {
           <div className="upd-related-sec">
             <div className="upd-related-head">
               <h3 className="upd-related-title">Related Umrah Packages</h3>
-              <button
-                type="button"
+              <Link
+                href="/umrah-packages/"
                 className="upd-related-view-all"
-                onClick={() => router.push('/umrah-packages')}
+                style={{ textDecoration: 'none' }}
               >
                 <span>View All</span>
                 <ChevronRight size={14} />
-              </button>
+              </Link>
             </div>
 
             <div className="upd-related-grid">

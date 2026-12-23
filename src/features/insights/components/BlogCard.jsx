@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 
 const DEFAULT_BLOG_IMAGE = 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80';
 
@@ -31,8 +32,10 @@ function formatBlogDate(dateStr) {
   return dateStr;
 }
 
-export function BlogCard({ article, onClick, className = '' }) {
+export function BlogCard({ article, href, onClick, className = '' }) {
   const imageUrl = article?.image || DEFAULT_BLOG_IMAGE;
+  const slug = article?.slug || article?.seo?.url_slug || article?.id;
+  const targetHref = href || (slug ? `/our-blogs/${slug}/` : null);
   const rawTitle = article?.title || article?.name || 'Travel Guide';
   const displayTitle = stripHtmlTags(rawTitle);
 
@@ -48,13 +51,8 @@ export function BlogCard({ article, onClick, className = '' }) {
   const rawDate = article?.date || article?.created_at;
   const displayDate = formatBlogDate(rawDate);
 
-  return (
-    <div
-      className={`wt-blog-card ${className}`}
-      onClick={onClick}
-      id={`blog-card-${article?.id}`}
-      style={{ cursor: 'pointer' }}
-    >
+  const cardContent = (
+    <>
       {/* Media Image & Category Pill */}
       <div className="wt-blog-card-media">
         <img
@@ -94,6 +92,29 @@ export function BlogCard({ article, onClick, className = '' }) {
           <span className="wt-blog-card-arrow">&rarr;</span>
         </div>
       </div>
+    </>
+  );
+
+  if (targetHref && !onClick) {
+    return (
+      <Link
+        href={targetHref}
+        className={`wt-blog-card ${className}`}
+        id={`blog-card-${article?.id}`}
+      >
+        {cardContent}
+      </Link>
+    );
+  }
+
+  return (
+    <div
+      className={`wt-blog-card ${className}`}
+      onClick={onClick}
+      id={`blog-card-${article?.id}`}
+      style={{ cursor: 'pointer' }}
+    >
+      {cardContent}
     </div>
   );
 }

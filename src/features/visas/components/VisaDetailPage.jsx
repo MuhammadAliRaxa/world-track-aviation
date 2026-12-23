@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
+import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import {
   ArrowLeft,
@@ -457,14 +458,14 @@ export function VisaDetailPage({ initialVisa = null }) {
         <div className="detail-container">
           <div className="visa-related-header">
             <h2 className="visa-related-title">Related Visas</h2>
-            <button
-              type="button"
+            <Link
+              href="/visas/"
               className="visa-view-all-link"
-              onClick={() => router.push('/visas/')}
+              style={{ textDecoration: 'none' }}
             >
               <span>View All</span>
               <ArrowRight size={14} />
-            </button>
+            </Link>
           </div>
 
           <div className="visa-related-grid">

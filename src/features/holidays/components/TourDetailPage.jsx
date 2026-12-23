@@ -410,14 +410,26 @@ export function TourDetailPage({ initialTour = null }) {
                 <p className="tdp-still-sub">Our travel consultants are active 24/7 on WhatsApp to provide instant personalized support.</p>
 
                 <div className="tdp-contact-btns">
-                  <button type="button" className="tdp-wa-btn" onClick={handleWhatsApp} id="tour-whatsapp-btn">
+                  <a
+                    href={COMPANY_CONFIG.getWhatsAppUrl(`Hi, I am interested in the Tour Package: ${tour.title}. Please share more details.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tdp-wa-btn"
+                    id="tour-whatsapp-btn"
+                    style={{ textDecoration: 'none' }}
+                  >
                     <MessageCircle size={14} />
                     Chat on WhatsApp
-                  </button>
-                  <button type="button" className="tdp-call-btn" onClick={handleCall} id="tour-call-btn">
+                  </a>
+                  <a
+                    href={`tel:${COMPANY_CONFIG.phone.replace(/\s+/g, '')}`}
+                    className="tdp-call-btn"
+                    id="tour-call-btn"
+                    style={{ textDecoration: 'none' }}
+                  >
                     <Phone size={13} />
                     Call {COMPANY_CONFIG.phone}
-                  </button>
+                  </a>
                 </div>
               </div>
 

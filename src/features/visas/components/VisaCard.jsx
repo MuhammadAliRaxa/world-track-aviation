@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Clock, Globe, CalendarDays } from 'lucide-react';
 
 const DEFAULT_VISA_IMAGE = 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80';
@@ -38,13 +38,7 @@ const getVisaImage = (visa) => {
 };
 
 function VisaCardComponent({ visa, priority = false }) {
-  const router = useRouter();
-
   const slug = visa.seo?.url_slug || visa.slug || visa.id;
-  const handleAction = (e) => {
-    e.stopPropagation();
-    router.push(`/visas/${slug}/`);
-  };
 
   // Format processing time cleanly (e.g. "2-3 days")
   const rawDuration = visa.processing_time || visa.processingTime || visa.duration || '2 - 3 Days';
@@ -78,9 +72,9 @@ function VisaCardComponent({ visa, priority = false }) {
   const displayPrice = !isNaN(numericPrice) && numericPrice > 0 ? numericPrice.toLocaleString() : cleanPrice;
 
   return (
-    <div
+    <Link
+      href={`/visas/${slug}/`}
       className="visa-card-item"
-      onClick={() => router.push(`/visas/${slug}/`)}
       id={`visa-card-${visa.id}`}
     >
       {/* Media Image Container */}
@@ -138,13 +132,9 @@ function VisaCardComponent({ visa, priority = false }) {
             Rs {displayPrice}
           </div>
 
-          <button
-            type="button"
-            className="visa-view-details-btn"
-            onClick={handleAction}
-          >
+          <span className="visa-view-details-btn">
             <span>View Details</span>
-          </button>
+          </span>
         </div>
 
         {/* Bottom Multi-color Gradient Accent Bar */}
@@ -153,7 +143,7 @@ function VisaCardComponent({ visa, priority = false }) {
           style={visa.accentGradient ? { background: visa.accentGradient } : undefined}
         />
       </div>
-    </div>
+    </Link>
   );
 }
 

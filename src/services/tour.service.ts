@@ -84,6 +84,8 @@ export function normalizeTourDetail(item: any): TourPackage | null {
     tags: [],
     inclusions: Array.isArray(item.facilities) ? item.facilities : [],
     description: item.description || '',
+    updated_at: item.updated_at || item.seo?.updated_at || undefined,
+    created_at: item.created_at || undefined,
     seo: item.seo || null,
   } as unknown as TourPackage;
 }

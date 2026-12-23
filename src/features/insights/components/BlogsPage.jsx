@@ -307,7 +307,7 @@ export function BlogsPage({
                   <BlogCard
                     key={article.id}
                     article={article}
-                    onClick={() => router.push(`/our-blogs/${article.slug || article.id}/`)}
+                    href={`/our-blogs/${article.slug || article.id}/`}
                   />
                 ))}
               </div>

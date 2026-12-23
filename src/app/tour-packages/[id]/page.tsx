@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { buildMetadata } from '@/lib/seo';
 import { tourService } from '@/services';
 import { TourDetailPage } from '@/features/holidays/components/TourDetailPage';
@@ -34,6 +35,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const tour = await tourService.getTourById(id);
 
+  if (!tour) {
+    return {
+      title: 'Tour Package Not Found | World Track Aviation',
+      robots: { index: false, follow: false },
+    };
+  }
+
   return buildMetadata({
     itemSeo: tour?.seo ?? null,
     pageKey: 'tours',
@@ -51,6 +59,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { id } = await params;
   const tour = await tourService.getTourById(id);
+
+  if (!tour) {
+    notFound();
+  }
 
   const breadcrumbs = [
     { name: 'Home', path: '/' },

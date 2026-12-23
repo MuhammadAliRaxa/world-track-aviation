@@ -138,7 +138,7 @@ export function AboutSection({ isAboutPage = false }) {
           <div className="about-eyebrow-text">ABOUT WORLD TRACK AVIATION</div>
 
           <h2 className="about-main-title">
-            Crafting Meaningful Journeys &amp;
+            Crafting Meaningful Journeys &amp;{' '}
             <br />
             Sacred Memories Since 2022
           </h2>

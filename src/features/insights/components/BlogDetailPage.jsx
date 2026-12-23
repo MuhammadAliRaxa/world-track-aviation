@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import {
   ArrowLeft,
@@ -344,14 +345,13 @@ export function BlogDetailPage({ initialArticle = null }) {
         <section className="detail-container blog-related-section">
           <div className="blog-related-title-bar">
             <h2 className="blog-related-heading">Related Blogs</h2>
-            <button
-              type="button"
+            <Link
+              href="/our-blogs/"
               className="btn-view-all-blogs"
-              onClick={() => router.push('/our-blogs')}
             >
               <span>View All</span>
               <ArrowRight size={14} />
-            </button>
+            </Link>
           </div>
 
           {/* 4 Article Cards Grid */}
@@ -360,7 +360,7 @@ export function BlogDetailPage({ initialArticle = null }) {
               <BlogCard
                 key={rel.id}
                 article={rel}
-                onClick={() => router.push(`/our-blogs/${rel.slug || rel.id}/`)}
+                href={`/our-blogs/${rel.slug || rel.id}/`}
               />
             ))}
           </div>

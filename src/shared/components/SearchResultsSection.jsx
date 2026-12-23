@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Search, X, Calendar, MapPin, Sparkles, ArrowRight } from 'lucide-react';
 import { HotelCard } from '../../features/hotels/components/HotelCard';
 import { GroupUmrahCard } from '../../features/umrah/components/GroupUmrahCard';
@@ -17,8 +17,6 @@ function formatDisplayDate(dateStr) {
 }
 
 export function SearchResultsSection({ searchData, onClose }) {
-  const router = useRouter();
-
   if (!searchData) return null;
 
   const { tab, params = {}, results = [] } = searchData;
@@ -204,14 +202,13 @@ export function SearchResultsSection({ searchData, onClose }) {
               >
                 Clear Search Results
               </button>
-              <button
-                type="button"
+              <Link
+                href={getCatalogLink()}
                 className="search-results-view-all-btn"
-                onClick={() => router.push(getCatalogLink())}
               >
                 <span>Browse Full Catalog</span>
                 <ArrowRight size={16} />
-              </button>
+              </Link>
             </div>
           </>
         ) : (
@@ -233,14 +230,13 @@ export function SearchResultsSection({ searchData, onClose }) {
               >
                 Reset Search Filters
               </button>
-              <button
-                type="button"
+              <Link
+                href={getCatalogLink()}
                 className="empty-browse-btn"
-                onClick={() => router.push(getCatalogLink())}
               >
                 <span>Browse All {getServiceLabel()}</span>
                 <ArrowRight size={15} />
-              </button>
+              </Link>
             </div>
           </div>
         )}

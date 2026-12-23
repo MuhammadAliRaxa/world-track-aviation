@@ -86,6 +86,8 @@ export function normalizeVisaDetail(item: any): VisaItem | null {
       { q: `How long does it take to process the ${title}?`, a: `Standard processing takes ${duration}.` },
       { q: 'Is embassy visit required?', a: 'No, the visa is 100% electronic and sent directly to your email.' }
     ],
+    updated_at: item.updated_at || item.seo?.updated_at || undefined,
+    created_at: item.created_at || undefined,
     seo: item.seo || null,
   } as unknown as VisaItem;
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Building2 } from 'lucide-react';
 
 const DEFAULT_UMRAH_IMAGE = 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80';
@@ -35,12 +35,7 @@ function MosqueSilhouetteIcon({ size = 15, color = '#0f172a', className = '' }) 
 }
 
 export function UmrahPackageCard({ pkg, onBookPackage }) {
-  const router = useRouter();
-
-  const handleCardClick = () => {
-    const slug = pkg.slug || pkg.seo?.url_slug || pkg.id;
-    router.push(`/umrah-packages/${slug}/`);
-  };
+  const slug = pkg.slug || pkg.seo?.url_slug || pkg.id;
 
   const imageUrl = getUmrahImage(pkg);
   const displayTitle = pkg.title || pkg.package_name || pkg.name || '5-Star VIP Royal Haramain Package';
@@ -65,11 +60,9 @@ export function UmrahPackageCard({ pkg, onBookPackage }) {
   const madinahHotelName = pkg.madinahHotel?.name || pkg.madina_hotel?.name || pkg.madinah_hotel?.name || pkg.madinahHotel || 'The Oberoi Madina / Dar Al Taqwa';
 
   return (
-    <div
+    <Link
+      href={`/umrah-packages/${slug}/`}
       className="umrah-package-card"
-      onClick={handleCardClick}
-      role="button"
-      tabIndex={0}
     >
       {/* Media Image */}
       <div className="umrah-card-media">
@@ -130,19 +123,12 @@ export function UmrahPackageCard({ pkg, onBookPackage }) {
             <div className="umrah-price-val">{displayPrice}</div>
           </div>
 
-          <button
-            type="button"
-            className="umrah-book-btn"
-            onClick={(e) => {
-              e.stopPropagation();
-              handleCardClick();
-            }}
-          >
+          <span className="umrah-book-btn">
             <span>View Package</span>
-          </button>
+          </span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 

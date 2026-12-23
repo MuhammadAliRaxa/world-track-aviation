@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { VisaCard } from './VisaCard';
 import { VisaBenefits } from './VisaBenefits';
 import { PassportIcon } from '../../../shared';
@@ -27,7 +27,6 @@ function VisaSkeletonCard() {
 }
 
 export function VisaSection({ initialVisas = [], searchFilter = null, onClearFilter }) {
-  const router = useRouter();
   const [visas, setVisas] = useState(initialVisas);
   const [loading, setLoading] = useState(initialVisas.length === 0);
   const [error, setError] = useState(null);
@@ -127,15 +126,11 @@ export function VisaSection({ initialVisas = [], searchFilter = null, onClearFil
             </p>
           </div>
 
-          {/* Right View All Visas Button */}
+          {/* Right View All Visas Link */}
           <div className="section-header-right">
-            <button
-              type="button"
-              className="visa-view-all-btn"
-              onClick={() => router.push('/visas/')}
-            >
+            <Link href="/visas/" className="visa-view-all-btn">
               View All Visa
-            </button>
+            </Link>
           </div>
         </div>
 

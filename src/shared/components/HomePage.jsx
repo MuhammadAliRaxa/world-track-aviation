@@ -190,6 +190,7 @@ function HomePageInner({
         {(activeCategory === 'all' || activeCategory === 'hotels') && (
           <>
             <HotelsSection
+              initialHotels={initialHotels}
               searchFilter={searchFilter?.tab === 'hotels' ? searchFilter.params : null}
               onClearFilter={handleClearSearchFilter}
             />

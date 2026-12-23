@@ -1347,7 +1347,8 @@ export function HeroSection({
           <h1 className="hero-headline-title">
             {h1 || (
               <>
-                World Track Aviation — Everything You Need for Every<br />Destination.
+                World Track Aviation — Everything You Need for Every{' '}
+                <br />Destination.
               </>
             )}
           </h1>

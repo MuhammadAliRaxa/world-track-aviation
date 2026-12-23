@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { UmrahPackageCard } from './UmrahPackageCard';
 import { umrahService } from '../../../services/umrah.service';
 
@@ -26,7 +26,6 @@ function UmrahSkeletonCard() {
 }
 
 export function UmrahSection({ initialPackages = [], searchFilter = null, onClearFilter }) {
-  const router = useRouter();
   const [packages, setPackages] = useState(initialPackages);
   const [loading, setLoading] = useState(initialPackages.length === 0);
   const [error, setError] = useState(null);
@@ -86,13 +85,9 @@ export function UmrahSection({ initialPackages = [], searchFilter = null, onClea
           </div>
 
           <div className="umrah-header-right">
-            <button
-              type="button"
-              className="umrah-header-view-all-btn"
-              onClick={() => router.push('/umrah-packages')}
-            >
+            <Link href="/umrah-packages/" className="umrah-header-view-all-btn">
               View All Packages
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -184,15 +179,11 @@ export function UmrahSection({ initialPackages = [], searchFilter = null, onClea
           </>
         )}
 
-        {/* Bottom Right View All Packages Pill Button */}
+        {/* Bottom Right View All Packages Link */}
         <div className="umrah-bottom-action-row">
-          <button
-            type="button"
-            className="umrah-view-all-btn"
-            onClick={() => router.push('/umrah-packages')}
-          >
+          <Link href="/umrah-packages/" className="umrah-view-all-btn">
             View All Packages
-          </button>
+          </Link>
         </div>
       </div>
     </section>

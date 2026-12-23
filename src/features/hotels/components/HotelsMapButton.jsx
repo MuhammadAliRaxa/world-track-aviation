@@ -1,17 +1,14 @@
 'use client';
 
 import React from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 export function HotelsMapButton({ className = '', style = {} }) {
-  const router = useRouter();
-
   return (
-    <button
-      type="button"
+    <Link
+      href="/hotels-map/"
       className={`hotels-map-pill-btn ${className}`}
       style={style}
-      onClick={() => router.push('/hotels-map/')}
       title="View Hotels Map"
     >
       <span className="hm-btn-icon-wrapper">
@@ -36,6 +33,6 @@ export function HotelsMapButton({ className = '', style = {} }) {
         </svg>
       </span>
       <span className="hm-btn-label">Hotels Map</span>
-    </button>
+    </Link>
   );
 }

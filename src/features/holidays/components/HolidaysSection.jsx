@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { HolidayCard } from './HolidayCard';
 import { tourService } from '../../../services/tour.service';
 
@@ -22,7 +22,6 @@ function HolidaySkeletonCard() {
 }
 
 export function HolidaysSection({ initialTours = [] }) {
-  const router = useRouter();
   const [tours, setTours] = useState(initialTours);
   const [loading, setLoading] = useState(initialTours.length === 0);
   const [error, setError] = useState(null);
@@ -61,15 +60,11 @@ export function HolidaysSection({ initialTours = [] }) {
             </p>
           </div>
 
-          {/* Right View All Tours Button */}
+          {/* Right View All Tours Link */}
           <div className="section-header-right">
-            <button
-              type="button"
-              className="holiday-view-all-btn"
-              onClick={() => router.push('/tours')}
-            >
+            <Link href="/tour-packages/" className="holiday-view-all-btn">
               View All Tours
-            </button>
+            </Link>
           </div>
         </div>
 

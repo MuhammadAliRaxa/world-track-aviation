@@ -73,6 +73,7 @@ export function normalizeUmrahDetail(raw: any): UmrahPackage | null {
     duration,
     tagline,
     image: mainImage,
+    imageAlt: item.image_alt_text || item.image_alt || item.seo?.image_alt || undefined,
     makkahHotel,
     madinahHotel,
     features,
@@ -81,6 +82,8 @@ export function normalizeUmrahDetail(raw: any): UmrahPackage | null {
     hotelCategory: `${stars}-Star Accommodation`,
     slug: item.slug || item.seo?.url_slug || String(id),
     description: item.long_description || item.short_description || item.description || '',
+    updated_at: item.updated_at || item.seo?.updated_at || undefined,
+    created_at: item.created_at || undefined,
     seo: item.seo || null,
   } as unknown as UmrahPackage;
 }

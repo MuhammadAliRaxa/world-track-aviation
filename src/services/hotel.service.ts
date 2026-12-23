@@ -170,6 +170,8 @@ export function normalizeHotelDetail(raw: any): Hotel | null {
     available_from: item.available_from,
     lat: item.lat,
     lng: item.lng,
+    updated_at: item.updated_at || item.seo?.updated_at || undefined,
+    created_at: item.created_at || undefined,
     seo: item.seo || null,
     slug: item.seo?.url_slug || item.slug || '',
   } as unknown as Hotel;

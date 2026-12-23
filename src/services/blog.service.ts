@@ -103,6 +103,8 @@ export function normalizeBlogDetail(item: any): BlogPost | null {
     heroImage: image,
     heroDesc,
     sections: rawSections,
+    updated_at: item.updated_at || item.seo?.updated_at || undefined,
+    created_at: item.created_at || undefined,
     seo: item.seo || null,
   } as unknown as BlogPost;
 }

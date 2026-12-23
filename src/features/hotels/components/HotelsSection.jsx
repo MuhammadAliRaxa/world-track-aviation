@@ -1,21 +1,21 @@
 'use client';
 
 import React from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { BedDouble } from 'lucide-react';
 import { useHotels } from '../hooks/useHotels';
 import { HotelCard } from './HotelCard';
 import { HotelsMapButton } from './HotelsMapButton';
 
-export function HotelsSection({ searchFilter = null, onClearFilter }) {
-  const router = useRouter();
+export function HotelsSection({ initialHotels = [], searchFilter = null, onClearFilter }) {
   const { allHotels } = useHotels();
+  const sourceHotels = allHotels.length > 0 ? allHotels : initialHotels;
 
   const isFilterActive = Boolean(
     searchFilter &&
-      (searchFilter.destination ||
-        searchFilter.city ||
-        searchFilter.results !== undefined)
+    (searchFilter.destination ||
+      searchFilter.city ||
+      searchFilter.results !== undefined)
   );
 
   // Real-time filtering when searchFilter is supplied from HeroSection
@@ -26,12 +26,12 @@ export function HotelsSection({ searchFilter = null, onClearFilter }) {
     }
 
     if (!searchFilter?.destination && !searchFilter?.city) {
-      return allHotels.slice(0, 4);
+      return sourceHotels.slice(0, 4);
     }
     const dest = (searchFilter.destination || searchFilter.city || '').toLowerCase().trim();
 
     // Specific mapping for regional searches
-    let matched = allHotels.filter((hotel) => {
+    let matched = sourceHotels.filter((hotel) => {
       const loc = (hotel.location || '').toLowerCase();
       const cat = (hotel.category || '').toLowerCase();
       const name = (hotel.name || '').toLowerCase();
@@ -60,9 +60,9 @@ export function HotelsSection({ searchFilter = null, onClearFilter }) {
     });
 
     return matched.slice(0, 4);
-  }, [allHotels, searchFilter]);
+  }, [sourceHotels, searchFilter]);
 
-  const displayHotels = isFilterActive ? filteredHotels : allHotels.slice(0, 4);
+  const displayHotels = isFilterActive ? filteredHotels : sourceHotels.slice(0, 4);
   const activeDestName = searchFilter?.destination || searchFilter?.city || '';
 
   return (
@@ -84,13 +84,9 @@ export function HotelsSection({ searchFilter = null, onClearFilter }) {
           {/* Action buttons: Hotels Map + View All Hotels */}
           <div className="section-header-right hotel-section-header-actions">
             <HotelsMapButton />
-            <button
-              type="button"
-              className="hotel-view-all-pill"
-              onClick={() => router.push('/our-hotels')}
-            >
+            <Link href="/our-hotels/" className="hotel-view-all-pill">
               View All Hotels
-            </button>
+            </Link>
           </div>
         </div>
 
